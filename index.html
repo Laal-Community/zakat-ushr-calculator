@@ -26,6 +26,12 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+<div class="install-banner" id="install-banner" hidden>
+  <img src="icons/icon-192.png?v=1" alt="" width="44" height="44">
+  <p data-i18n="bannerText"></p>
+  <button type="button" class="btn" id="banner-install" data-i18n="bannerBtn"></button>
+  <button type="button" class="banner-x" id="banner-later" data-i18n="later"></button>
+</div>
 
 <header class="hero">
   <div class="hero-inner">
@@ -211,12 +217,6 @@
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<div class="install-banner" id="install-banner" hidden>
-  <img src="icons/icon-192.png?v=1" alt="" width="44" height="44">
-  <p data-i18n="bannerText"></p>
-  <button type="button" class="btn" id="banner-install" data-i18n="bannerBtn"></button>
-  <button type="button" class="banner-x" id="banner-later" data-i18n="later"></button>
-</div>
 
 <div class="share-arrow" id="share-arrow" hidden aria-hidden="true">
   <span></span>

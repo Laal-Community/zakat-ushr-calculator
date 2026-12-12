@@ -1,5 +1,5 @@
 /* زکات و عشر — service worker: keeps the app working with no internet. Bump VERSION on every release. */
-const VERSION = 'zakat-v1';
+const VERSION = 'zakat-v2';
 const CORE = [
   './', './index.html', './style.css', './script.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
