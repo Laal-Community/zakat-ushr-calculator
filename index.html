@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ماشین حساب زکات و عشر</title>
+  <meta name="description" content="ماشین حساب رایگان زکات مال و عشر زراعت بر پایهٔ فقه حنفی، به زبان دری و پشتو.">
+  <meta name="theme-color" content="#0A362D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A362D'/%3E%3Cg fill='none' stroke='%23E2C57E' stroke-width='3'%3E%3Crect x='19' y='19' width='26' height='26'/%3E%3Crect x='19' y='19' width='26' height='26' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <p class="bismillah">بسم الله الرحمن الرحیم</p>
+      <div class="lang" role="group" aria-label="زبان">
+        <button type="button" data-lang="fa" aria-pressed="true">دری</button>
+        <button type="button" data-lang="ps" aria-pressed="false">پښتو</button>
+      </div>
+    </div>
+    <h1 data-i18n="title">ماشین حساب زکات و عشر</h1>
+    <p class="lead" data-i18n="lead">زکات مال و عشر زراعت را ساده و بر پایهٔ فقه حنفی حساب کنید.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p class="noscript">برای استفاده از این ابزار، جاوااسکریپت را فعال کنید.</p></noscript>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-zakat" data-tab="zakat" aria-controls="panel-zakat" aria-selected="true" data-i18n="tabZakat">زکات مال</button>
+    <button type="button" role="tab" id="tab-ushr" data-tab="ushr" aria-controls="panel-ushr" aria-selected="false" tabindex="-1" data-i18n="tabUshr">عشر زراعت</button>
+  </div>
+
+  <div class="cur-row">
+    <label for="currency" data-i18n="currency"></label>
+    <div class="input-wrap">
+      <select id="currency" name="currency">
+        <option value="AFN" data-i18n="cur_AFN"></option>
+        <option value="USD" data-i18n="cur_USD"></option>
+        <option value="PKR" data-i18n="cur_PKR"></option>
+        <option value="EUR" data-i18n="cur_EUR"></option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ============ زکات مال ============ -->
+  <section id="panel-zakat" role="tabpanel" aria-labelledby="tab-zakat">
+    <form id="form-zakat" novalidate autocomplete="off">
+
+      <fieldset class="group">
+        <legend data-i18n="gAssets"></legend>
+        <div class="field">
+          <label for="cash" data-i18n="cash"></label>
+          <div class="input-wrap"><input id="cash" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+        </div>
+        <div class="field">
+          <label for="trade" data-i18n="trade"></label>
+          <div class="input-wrap"><input id="trade" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+          <p class="hint" data-i18n="tradeHint"></p>
+        </div>
+        <div class="field">
+          <label for="recv" data-i18n="recv"></label>
+          <div class="input-wrap"><input id="recv" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+          <p class="hint" data-i18n="recvHint"></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend data-i18n="gMetals"></legend>
+        <p class="hint lead-hint" data-i18n="metalsHint"></p>
+        <div class="field">
+          <label for="goldG" data-i18n="goldG"></label>
+          <div class="input-wrap"><input id="goldG" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="g"></span></div>
+        </div>
+        <div class="field">
+          <label for="silverG" data-i18n="silverG"></label>
+          <div class="input-wrap"><input id="silverG" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="g"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend data-i18n="gPrices"></legend>
+        <p class="hint lead-hint" data-i18n="pricesHint"></p>
+        <div class="field">
+          <label for="goldPrice" data-i18n="goldPrice"></label>
+          <div class="input-wrap"><input id="goldPrice" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+        </div>
+        <div class="field">
+          <label for="silverPrice" data-i18n="silverPrice"></label>
+          <div class="input-wrap"><input id="silverPrice" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend data-i18n="gConditions"></legend>
+        <div class="field">
+          <label for="debts" data-i18n="debts"></label>
+          <div class="input-wrap"><input id="debts" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+          <p class="hint" data-i18n="debtsHint"></p>
+        </div>
+
+        <div class="choices" role="radiogroup" aria-labelledby="basis-title">
+          <p class="choices-title" id="basis-title" data-i18n="basis"></p>
+          <label class="choice"><input type="radio" name="basis" value="silver" checked><span data-i18n="basisSilver"></span></label>
+          <label class="choice"><input type="radio" name="basis" value="gold"><span data-i18n="basisGold"></span></label>
+        </div>
+
+        <div class="choices">
+          <label class="choice"><input type="checkbox" id="hawl" checked><span data-i18n="hawl"></span></label>
+        </div>
+      </fieldset>
+
+      <section class="arch" id="arch-zakat" data-tab="zakat" role="status">
+        <p class="arch-status" id="status-zakat"></p>
+        <p class="arch-amount"><span id="amount-zakat">—</span> <small id="unit-zakat"></small></p>
+        <dl class="rows" id="rows-zakat"></dl>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-zakat" data-i18n="copy"></button>
+          <button type="button" class="btn ghost" id="reset-zakat" data-i18n="reset"></button>
+        </div>
+      </section>
+    </form>
+  </section>
+
+  <!-- ============ عشر زراعت ============ -->
+  <section id="panel-ushr" role="tabpanel" aria-labelledby="tab-ushr" hidden>
+    <form id="form-ushr" novalidate autocomplete="off">
+
+      <fieldset class="group">
+        <legend data-i18n="gHarvest"></legend>
+        <div class="field">
+          <label for="harvest" data-i18n="harvest"></label>
+          <div class="input-wrap"><input id="harvest" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="kg"></span></div>
+        </div>
+        <div class="field">
+          <label for="pricePerKg" data-i18n="pricePerKg"></label>
+          <div class="input-wrap"><input id="pricePerKg" type="text" inputmode="decimal" placeholder="۰"><span class="unit" data-unit="cur"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend data-i18n="gIrrig"></legend>
+        <div class="choices" role="radiogroup">
+          <label class="choice"><input type="radio" name="irrigation" value="rain" checked><span data-i18n="irrRain"></span></label>
+          <label class="choice"><input type="radio" name="irrigation" value="cost"><span data-i18n="irrCost"></span></label>
+          <label class="choice"><input type="radio" name="irrigation" value="both"><span data-i18n="irrBoth"></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend data-i18n="gOpinion"></legend>
+        <div class="choices" role="radiogroup">
+          <label class="choice"><input type="radio" name="opinion" value="hanafi" checked><span data-i18n="opHanafi"></span></label>
+          <label class="choice"><input type="radio" name="opinion" value="jumhur"><span data-i18n="opJumhur"></span></label>
+        </div>
+      </fieldset>
+
+      <section class="arch" id="arch-ushr" data-tab="ushr" role="status">
+        <p class="arch-status" id="status-ushr"></p>
+        <p class="arch-amount"><span id="amount-ushr">—</span> <small id="unit-ushr"></small></p>
+        <dl class="rows" id="rows-ushr"></dl>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-ushr" data-i18n="copy"></button>
+          <button type="button" class="btn ghost" id="reset-ushr" data-i18n="reset"></button>
+        </div>
+      </section>
+    </form>
+  </section>
+
+  <details class="notes">
+    <summary data-i18n="notesTitle"></summary>
+    <ul id="notes-list"></ul>
+  </details>
+</main>
+
+<footer class="foot">
+  <p><a href="https://github.com/Dari-Community" rel="noopener" data-i18n="footer"></a></p>
+</footer>
+
+<button type="button" class="dock" id="dock" hidden>
+  <span id="dock-label"></span>
+  <strong id="dock-amount"></strong>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
