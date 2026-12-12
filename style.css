@@ -52,7 +52,7 @@ body {
 .hero {
   position: relative;
   background: var(--emerald-900);
-  color: var(--paper);
+  color: #F2F5F3;
   padding: calc(env(safe-area-inset-top, 0px) + 16px) 20px 56px;
   isolation: isolate;
   overflow: hidden;
