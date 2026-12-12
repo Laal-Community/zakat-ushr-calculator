@@ -96,6 +96,20 @@
         'مصارف زکات هشت‌گانه است؛ مانند فقیران، مسکینان و وام‌داران (سورهٔ توبه، آیهٔ ۶۰).',
         'قیمت‌ها را خودتان وارد می‌کنید و اطلاعات شما فقط در همین دستگاه می‌ماند؛ به جایی فرستاده نمی‌شود.'
       ],
+      install: 'دانلود',
+      installTitle: 'نصب ماشین حساب روی صفحهٔ اصلی',
+      installOffline: 'بعد از نصب، ماشین حساب بدون انترنت هم کار می‌کند.',
+      installed: 'ماشین حساب نصب شد',
+      close: 'بستن',
+      bannerText: 'ماشین حساب زکات را روی صفحهٔ اصلی نصب کنید؛ بدون انترنت هم کار می‌کند.',
+      bannerBtn: 'نصب',
+      later: 'بعداً',
+      shareHere: 'دکمهٔ اشتراک‌گذاری اینجاست',
+      profileHint: 'راه دوم (بدون منوی اشتراک‌گذاری): یک پروفایل کوچک دانلود کنید، بعد در Settings روی «Profile Downloaded» بزنید و Install کنید. آیکن خودش به صفحهٔ اصلی اضافه می‌شود. این پروفایل فقط یک میان‌بر می‌سازد و هیچ تنظیمی را تغییر نمی‌دهد.',
+      profileBtn: 'نصب با پروفایل',
+      stepsIOS: ['در سفاری، دکمهٔ «اشتراک‌گذاری» (مربع با تیر رو به بالا) را بزنید.', 'گزینهٔ «Add to Home Screen» را انتخاب کنید.', 'در بالا «Add» را بزنید.'],
+      stepsIOSOther: ['این صفحه را در سفاری باز کنید؛ در آیفون فقط سفاری می‌تواند برنامه را نصب کند.', 'دکمهٔ «اشتراک‌گذاری» را بزنید و «Add to Home Screen» را انتخاب کنید.'],
+      stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
       footer: 'ساخته‌شده توسط جامعهٔ دری'
     },
 
@@ -181,6 +195,20 @@
         'د زکات مصارف اته دي؛ لکه فقیران، مسکینان او پوروړي (د توبې سورت، ۶۰ آیت).',
         'بیې تاسو پخپله لیکئ او ستاسو معلومات یوازې په همدې وسیله کې پاتې کېږي؛ هیڅ ځای ته نه لېږل کېږي.'
       ],
+      install: 'ډاونلوډ',
+      installTitle: 'حساب ماشین په کور پاڼه (Home Screen) کې نصب کړئ',
+      installOffline: 'له نصب وروسته، حساب ماشین پرته له انټرنېټه هم کار کوي.',
+      installed: 'حساب ماشین نصب شو',
+      close: 'بندول',
+      bannerText: 'د زکات حساب ماشین په کور پاڼه کې نصب کړئ؛ پرته له انټرنېټه هم کار کوي.',
+      bannerBtn: 'نصب',
+      later: 'وروسته',
+      shareHere: 'د Share تڼۍ دلته ده',
+      profileHint: 'دویمه لاره (پرته له Share مینو): یو کوچنی پروفایل ډاونلوډ کړئ، بیا په Settings کې «Profile Downloaded» کېکاږئ او Install یې کړئ. آیکن پخپله کور پاڼې ته ورزیاتېږي. دا پروفایل یوازې یو شارټ‌کټ جوړوي او هیڅ تنظیم نه بدلوي.',
+      profileBtn: 'د پروفایل له لارې نصب',
+      stepsIOS: ['په سفاري کې د «Share» تڼۍ (مربع د پورته غشي سره) کېکاږئ.', '«Add to Home Screen» وټاکئ.', 'په سر کې «Add» کېکاږئ.'],
+      stepsIOSOther: ['دا پاڼه په سفاري کې پرانیزئ؛ په آیفون کې یوازې سفاري کولی شي نصب یې کړي.', 'د «Share» تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.'],
+      stepsOther: ['د براوزر مینو (⋮) پرانیزئ.', '«Install app» یا «Add to Home screen» وټاکئ.'],
       footer: 'د دري ټولنې له خوا جوړ شوی'
     }
   };
@@ -479,6 +507,118 @@
   }
 
   // ---------- شروع ----------
+  // ---------- نصب (PWA) ----------
+  // Android/Chrome/Edge/Samsung: one tap opens the system install prompt.
+  // iPhone/iPad: Apple gives websites no install API, so we guide the user to Share → Add to Home Screen,
+  // with an arrow pointing at Safari's Share button.
+  const BANNER_KEY = 'dari-zakat-ushr:banner';
+  let deferredPrompt = null;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIPad = () => /ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\/|fban|fbav|instagram/i.test(navigator.userAgent);
+
+  function showSheet() {
+    const steps = isIOS() ? (isIOSSafari() ? 'stepsIOS' : 'stepsIOSOther') : 'stepsOther';
+    const ol = $('#install-steps'); ol.textContent = '';
+    I18N[state.lang][steps].forEach(txt => { const li = document.createElement('li'); li.textContent = txt; ol.append(li); });
+    $('#install-sheet').hidden = false;
+    $('#sheet-close').focus();
+    if (isIOSSafari()) {
+      const arrow = $('#share-arrow');
+      arrow.querySelector('span').textContent = t('shareHere');
+      arrow.classList.toggle('top', isIPad());
+      arrow.hidden = false;
+    }
+    $('#profile-opt').hidden = !isIOS();
+  }
+
+  function hideSheet() { $('#install-sheet').hidden = true; $('#share-arrow').hidden = true; }
+
+  async function install() {
+    hideBanner(false);
+    if (deferredPrompt) {
+      const p = deferredPrompt; deferredPrompt = null;
+      p.prompt();
+      try { await p.userChoice; } catch (e) { /* ignore */ }
+      return;
+    }
+    showSheet();
+  }
+
+  function showBanner() {
+    if (isStandalone()) return;
+    let until = 0; try { until = +localStorage.getItem(BANNER_KEY) || 0; } catch (e) {}
+    if (Date.now() < until) return;
+    $('#install-banner').hidden = false;
+  }
+  function hideBanner(snooze) {
+    $('#install-banner').hidden = true;
+    if (snooze) { try { localStorage.setItem(BANNER_KEY, String(Date.now() + 3 * 864e5)); } catch (e) {} }
+  }
+
+  function initPWA() {
+    const btn = $('#install');
+    if (!isStandalone()) btn.hidden = false;
+    btn.addEventListener('click', install);
+    $('#banner-install').addEventListener('click', install);
+    $('#banner-later').addEventListener('click', () => hideBanner(true));
+    $('#profile-btn').addEventListener('click', downloadProfile);
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredPrompt = e; btn.hidden = false; showBanner();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null; btn.hidden = true; hideBanner(false); toast(t('installed'));
+    });
+    // iPhone has no install event, so offer the guide a moment after the page opens.
+    if (isIOS() && !isStandalone()) setTimeout(showBanner, 2500);
+    $('#sheet-close').addEventListener('click', () => { hideSheet(); btn.focus(); });
+    $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') hideSheet(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSheet(); });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  }
+
+  // iOS Web Clip profile, built for whatever address this copy is served from (Vercel or GitHub Pages).
+  async function downloadProfile() {
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const url = new URL('./', location.href).href;
+    let icon = '';
+    try {
+      const b = new Uint8Array(await (await fetch('icons/apple-touch-icon.png')).arrayBuffer());
+      let bin = ''; b.forEach(c => { bin += String.fromCharCode(c); }); icon = btoa(bin);
+    } catch (e) { /* no icon; iOS uses a screenshot */ }
+    const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).toUpperCase();
+    const label = 'زکات و عشر';
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>FullScreen</key><true/>
+${icon ? `<key>Icon</key><data>${icon}</data>` : ''}
+<key>IsRemovable</key><true/>
+<key>Label</key><string>${label}</string>
+<key>PayloadDisplayName</key><string>${label}</string>
+<key>PayloadIdentifier</key><string>org.daricommunity.zakat.webclip</string>
+<key>PayloadType</key><string>com.apple.webClip.managed</string>
+<key>PayloadUUID</key><string>${uuid()}</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>Precomposed</key><true/>
+<key>URL</key><string>${esc(url)}</string>
+</dict></array>
+<key>PayloadDescription</key><string>Adds the Zakat &amp; Ushr calculator icon to your Home Screen. It only adds a shortcut; it changes no settings.</string>
+<key>PayloadDisplayName</key><string>${label} — Dari Community</string>
+<key>PayloadIdentifier</key><string>org.daricommunity.zakat</string>
+<key>PayloadOrganization</key><string>Dari Community</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>${uuid()}</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></plist>`;
+    location.href = URL.createObjectURL(new Blob([xml], { type: 'application/x-apple-aspen-config' }));
+  }
+
   function init() {
     load();
 
@@ -526,6 +666,7 @@
     }
 
     setTab(state.tab);
+    initPWA();
     applyLang();
   }
 
