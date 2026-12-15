@@ -1,4 +1,4 @@
-/* ماشین حساب زکات و عشر — Dari Community
+/* ماشین حساب زکات و عشر — Laal Community
    بدون سرور و بدون کتابخانه؛ اطلاعات فقط در همین مرورگر ذخیره می‌شود. */
 (() => {
   'use strict';
@@ -83,7 +83,7 @@
       copy: 'کاپی نتیجه',
       reset: 'پاک‌کردن',
       copied: 'کاپی شد',
-      copyFooter: 'جامعهٔ دری — Dari Community',
+      copyFooter: 'لعل کامیونیتی — Laal Community',
 
       notesTitle: 'نکته‌ها و توضیحات',
       notes: [
@@ -110,7 +110,7 @@
       stepsIOS: ['در سفاری، دکمهٔ «اشتراک‌گذاری» (مربع با تیر رو به بالا) را بزنید.', 'گزینهٔ «Add to Home Screen» را انتخاب کنید.', 'در بالا «Add» را بزنید.'],
       stepsIOSOther: ['این صفحه را در سفاری باز کنید؛ در آیفون فقط سفاری می‌تواند برنامه را نصب کند.', 'دکمهٔ «اشتراک‌گذاری» را بزنید و «Add to Home Screen» را انتخاب کنید.'],
       stepsOther: ['منوی مرورگر (⋮) را باز کنید.', 'گزینهٔ «Install app» یا «Add to Home screen» را انتخاب کنید.'],
-      footer: 'ساخته‌شده توسط جامعهٔ دری'
+      footer: 'ساخته‌شده توسط لعل کامیونیتی'
     },
 
     ps: {
@@ -182,7 +182,7 @@
       copy: 'پایله کاپي کړئ',
       reset: 'پاکول',
       copied: 'کاپي شو',
-      copyFooter: 'د دري ټولنه — Dari Community',
+      copyFooter: 'د لعل کمیونټي — Laal Community',
 
       notesTitle: 'یادونې او توضیحات',
       notes: [
@@ -209,7 +209,7 @@
       stepsIOS: ['په سفاري کې د «Share» تڼۍ (مربع د پورته غشي سره) کېکاږئ.', '«Add to Home Screen» وټاکئ.', 'په سر کې «Add» کېکاږئ.'],
       stepsIOSOther: ['دا پاڼه په سفاري کې پرانیزئ؛ په آیفون کې یوازې سفاري کولی شي نصب یې کړي.', 'د «Share» تڼۍ کېکاږئ او «Add to Home Screen» وټاکئ.'],
       stepsOther: ['د براوزر مینو (⋮) پرانیزئ.', '«Install app» یا «Add to Home screen» وټاکئ.'],
-      footer: 'د دري ټولنې له خوا جوړ شوی'
+      footer: 'د لعل کمیونټي له خوا جوړ شوی'
     }
   };
 
@@ -608,9 +608,9 @@ ${icon ? `<key>Icon</key><data>${icon}</data>` : ''}
 <key>URL</key><string>${esc(url)}</string>
 </dict></array>
 <key>PayloadDescription</key><string>Adds the Zakat &amp; Ushr calculator icon to your Home Screen. It only adds a shortcut; it changes no settings.</string>
-<key>PayloadDisplayName</key><string>${label} — Dari Community</string>
+<key>PayloadDisplayName</key><string>${label} — Laal Community</string>
 <key>PayloadIdentifier</key><string>org.daricommunity.zakat</string>
-<key>PayloadOrganization</key><string>Dari Community</string>
+<key>PayloadOrganization</key><string>Laal Community</string>
 <key>PayloadRemovalDisallowed</key><false/>
 <key>PayloadType</key><string>Configuration</string>
 <key>PayloadUUID</key><string>${uuid()}</string>
