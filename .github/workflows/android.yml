@@ -1,0 +1,50 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", "index.html", "style.css", "script.js", "fonts/**", "icons/**", "manifest.webmanifest", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+
+      - name: Build unsigned APK
+        run: android/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zakat-unsigned
+          path: android/out/zakat-unsigned.apk
+
+      - name: Publish to the android-build branch (for signing)
+        run: |
+          cp android/out/zakat-unsigned.apk /tmp/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan android-build
+          git rm -rq --cached .
+          git clean -fdxq -e /tmp
+          cp /tmp/zakat-unsigned.apk .
+          echo "${GITHUB_SHA}" > SOURCE_COMMIT
+          git add zakat-unsigned.apk SOURCE_COMMIT
+          git commit -qm "Unsigned APK from ${GITHUB_SHA::7}"
+          git push -qf origin android-build

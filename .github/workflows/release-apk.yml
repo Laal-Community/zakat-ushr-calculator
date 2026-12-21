@@ -1,0 +1,25 @@
+name: Release APK
+
+# Push a signed APK to the apk-release branch as zakat-ushr-<version>.apk with a RELEASE file holding the
+# version (e.g. 1.0.0); this attaches it to the GitHub Release v<version> and removes the branch.
+on:
+  push:
+    branches: [apk-release]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat RELEASE)
+          APK="zakat-ushr-${V}.apk"
+          test -f "$APK"
+          gh release upload "v${V}" "$APK" --clobber
+          git push origin --delete apk-release

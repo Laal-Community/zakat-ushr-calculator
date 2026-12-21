@@ -513,7 +513,8 @@
   // with an arrow pointing at Safari's Share button.
   const BANNER_KEY = 'dari-zakat-ushr:banner';
   let deferredPrompt = null;
-  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isApp = () => /LaalZakatApp\//.test(navigator.userAgent); // the Android APK (android/)
+  const isStandalone = () => isApp() || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isIPad = () => /ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isIOSSafari = () => isIOS() && !/crios|fxios|edgios|opios|gsa\/|fban|fbav|instagram/i.test(navigator.userAgent);
@@ -575,7 +576,7 @@
     $('#sheet-close').addEventListener('click', () => { hideSheet(); btn.focus(); });
     $('#install-sheet').addEventListener('click', e => { if (e.target.id === 'install-sheet') hideSheet(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') hideSheet(); });
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    if ('serviceWorker' in navigator && !/LaalZakatApp\//.test(navigator.userAgent) && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
   }

@@ -151,3 +151,8 @@ temp/
 
 generated/
 artifacts/
+
+# Android build output
+android/out/
+*.keystore
+*.jks
