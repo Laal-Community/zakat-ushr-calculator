@@ -15,7 +15,7 @@ cp -r ../icons ../fonts out/assets/www/
 
 "$BT/aapt2" compile --dir res -o out/res.zip
 "$BT/aapt2" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml -A out/assets \
-  --min-sdk-version 24 --target-sdk-version 35 --java out/gen out/res.zip --no-compress woff2 --no-compress png
+  --min-sdk-version 24 --target-sdk-version 35 --java out/gen -0 woff2 -0 png out/res.zip
 
 mkdir -p out/gen/com/laalcommunity/zakat
 printf 'package com.laalcommunity.zakat;\nfinal class BuildInfo { static final String VERSION = "%s"; }\n' "$VERSION" > out/gen/com/laalcommunity/zakat/BuildInfo.java
